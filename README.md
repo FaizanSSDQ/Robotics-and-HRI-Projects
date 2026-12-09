@@ -29,6 +29,7 @@ real robot.
 | Project | Question | System | Status |
 |---|---|---|---|
 | [**Self-Balancing Robot**](self-balancing-robot) | How do a Kalman filter and a complementary filter, and cascaded PID and LQR, compare on the same balancing robot? | ESP32-S3, BMI270, encoders on the pulse counter, DRV8833; physics simulation of the robot; LQR design script; live BLE tuning | core verified in simulation (49 checks); firmware not yet run on hardware |
+| [**Gesture-Controlled Robot Arm**](gesture-controlled-robot-arm) | Can a hand strap with an IMU drive a 4-joint arm naturally and safely: clutch mapping, gestures, a workspace it never leaves? | nRF52840 + BMI270 hand strap (Zephyr), ESP32 + PCA9685 servo arm, Mahony AHRS, double-tap detection, inverse kinematics with edge sliding | core verified in simulation (31 checks); strap firmware builds (NCS 3.1.1); not yet run on hardware |
 
 ## Approach
 

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a4f5a"/></marker></defs>
+<rect width="1200" height="560" fill="#fff"/>
+<text x="24" y="38" font-size="22" font-weight="600" fill="#1d1f24">Gesture-controlled arm: from the hand to the servos</text>
+
+<!-- hand strap -->
+<rect x="24" y="70" width="420" height="400" rx="12" fill="#eaf6fb" stroke="#00A9CE"/>
+<text x="44" y="98" font-size="15" font-weight="600" fill="#007a96">Hand strap: nRF52840 + BMI270, Zephyr, 100 Hz</text>
+<g font-size="13" fill="#1d1f24">
+<rect x="44" y="118" width="170" height="60" rx="6" fill="#fff" stroke="#9ca3af"/>
+<text x="129" y="143" text-anchor="middle" font-weight="600">BMI270</text>
+<text x="129" y="163" text-anchor="middle" font-size="12" fill="#5b6170">gyro +-1000 dps, acc +-4 g</text>
+<rect x="254" y="118" width="170" height="60" rx="6" fill="#fff" stroke="#9ca3af"/>
+<text x="339" y="143" text-anchor="middle" font-weight="600">Rest detector</text>
+<text x="339" y="163" text-anchor="middle" font-size="12" fill="#5b6170">re-measures gyro offset</text>
+<rect x="44" y="210" width="170" height="60" rx="6" fill="#fff" stroke="#00A9CE"/>
+<text x="129" y="235" text-anchor="middle" font-weight="600">Mahony AHRS</text>
+<text x="129" y="255" text-anchor="middle" font-size="12" fill="#5b6170">hand orientation</text>
+<rect x="254" y="210" width="170" height="60" rx="6" fill="#fff" stroke="#00A9CE"/>
+<text x="339" y="235" text-anchor="middle" font-weight="600">Double-tap detector</text>
+<text x="339" y="255" text-anchor="middle" font-size="12" fill="#5b6170">jerk spikes, 100-450 ms</text>
+<rect x="152" y="302" width="164" height="60" rx="6" fill="#fff" stroke="#9ca3af"/>
+<text x="234" y="327" text-anchor="middle" font-weight="600">Buttons: clutch, home</text>
+<text x="234" y="347" text-anchor="middle" font-size="12" fill="#5b6170">hold clutch to move</text>
+<rect x="44" y="394" width="380" height="56" rx="6" fill="#fff" stroke="#9ca3af"/>
+<text x="234" y="418" text-anchor="middle" font-weight="600">Pose packet, 50 Hz notify, 12 bytes</text>
+<text x="234" y="437" text-anchor="middle" font-size="12" fill="#5b6170">quaternion Q14, buttons, tap counter, sequence</text>
+</g>
+
+<!-- arm -->
+<rect x="610" y="70" width="566" height="400" rx="12" fill="#fdf0ee" stroke="#E7352C"/>
+<text x="630" y="98" font-size="15" font-weight="600" fill="#b3261e">Arm: ESP32 (Arduino) + PCA9685, 50 Hz</text>
+<g font-size="13" fill="#1d1f24">
+<rect x="630" y="118" width="250" height="60" rx="6" fill="#fff" stroke="#9ca3af"/>
+<text x="755" y="143" text-anchor="middle" font-weight="600">BLE central</text>
+<text x="755" y="163" text-anchor="middle" font-size="12" fill="#5b6170">finds the strap by service UUID</text>
+<rect x="630" y="210" width="526" height="76" rx="6" fill="#fff" stroke="#E7352C"/>
+<text x="893" y="235" text-anchor="middle" font-weight="600">ga_map: clutch mapping and safety</text>
+<text x="893" y="255" text-anchor="middle" font-size="12" fill="#5b6170">yaw -> base, pitch -> height, twist -> reach  (changes since the clutch press)</text>
+<text x="893" y="273" text-anchor="middle" font-size="12" fill="#5b6170">250 ms link watchdog, re-press after a dropout, taps only with the clutch released</text>
+<rect x="630" y="318" width="250" height="60" rx="6" fill="#fff" stroke="#9ca3af"/>
+<text x="755" y="343" text-anchor="middle" font-weight="600">Inverse kinematics</text>
+<text x="755" y="363" text-anchor="middle" font-size="12" fill="#5b6170">slides along the workspace edge</text>
+<rect x="906" y="318" width="250" height="60" rx="6" fill="#fff" stroke="#9ca3af"/>
+<text x="1031" y="343" text-anchor="middle" font-weight="600">Joint rate limit</text>
+<text x="1031" y="363" text-anchor="middle" font-size="12" fill="#5b6170">115 deg/s; home at 29 deg/s</text>
+<rect x="630" y="400" width="526" height="52" rx="6" fill="#fff" stroke="#9ca3af"/>
+<text x="893" y="423" text-anchor="middle" font-weight="600">PCA9685: 4 joint servos + gripper, 50 Hz pulses</text>
+<text x="893" y="441" text-anchor="middle" font-size="12" fill="#5b6170">per-servo calibration in config.h</text>
+<rect x="906" y="118" width="250" height="60" rx="6" fill="#fff" stroke="#9ca3af"/>
+<text x="1031" y="143" text-anchor="middle" font-weight="600">Serial console</text>
+<text x="1031" y="163" text-anchor="middle" font-size="12" fill="#5b6170">status, home, demo, pulse</text>
+</g>
+
+<g stroke="#4a4f5a" stroke-width="1.6" fill="none" marker-end="url(#a)">
+<path d="M214,148 L252,148"/>
+<path d="M129,178 L129,208"/>
+<path d="M339,178 L171,208"/>
+<path d="M214,160 L300,208"/>
+<path d="M129,270 L129,392"/>
+<path d="M339,270 L339,392"/>
+<path d="M234,362 L234,392"/>
+<path d="M424,422 L520,422 L520,148 L628,148"/>
+<path d="M755,178 L755,208"/>
+<path d="M755,286 L755,316"/>
+<path d="M880,348 L904,348"/>
+<path d="M1031,378 L1031,398"/>
+</g>
+<text x="508" y="345" font-size="13" fill="#1d1f24" transform="rotate(-90 508 345)">BLE, 15 ms interval</text>
+<text x="24" y="500" font-size="13" fill="#1d1f24">The arm moves only while the clutch is held, and only by how much the hand has turned since the press:</text>
+<text x="24" y="520" font-size="13" fill="#1d1f24">like lifting a mouse off the desk. Yaw drift outside a hold does not matter, and letting go always stops the arm.</text>
+</svg>

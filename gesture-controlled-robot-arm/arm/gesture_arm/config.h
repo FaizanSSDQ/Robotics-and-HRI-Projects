@@ -1,0 +1,11 @@
+/*
+ * config.h - arm wiring and servo calibration. Change these, not the code.
+ */
+//
+// ------------------------------------------------------------------
+//  © 2026 Faizan Saleem Siddiqui. All rights reserved.
+//  Request Full Access to Author: Faizan Saleem Siddiqui
+//  Email: faizansaleemsdq@yahoo.com
+//  (25 of 28 lines of this file are hidden by the author)
+// ------------------------------------------------------------------
+//
