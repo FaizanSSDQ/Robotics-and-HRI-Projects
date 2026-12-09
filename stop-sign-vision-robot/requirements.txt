@@ -1,0 +1,7 @@
+# On the Raspberry Pi (Raspberry Pi OS Bookworm, 64-bit):
+#   sudo apt install python3-picamera2 python3-opencv
+#   python3 -m venv --system-site-packages .venv && . .venv/bin/activate
+#   pip install -r requirements.txt
+numpy
+onnxruntime
+pyserial

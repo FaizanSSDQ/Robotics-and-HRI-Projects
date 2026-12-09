@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6170"/></marker></defs>
+<rect width="960" height="440" fill="#ffffff"/>
+<text x="24" y="34" font-size="20" font-weight="600" fill="#1d1f24">Stop-sign robot: data flow</text>
+<text x="24" y="56" font-size="13" fill="#5b6170">Raspberry Pi on top of the differential-drive robot base, joined by one USB cable</text>
+<rect x="16" y="76" width="640" height="350" rx="10" fill="none" stroke="#e6e7ea" stroke-width="2"/>
+<text x="30" y="98" font-size="13" font-weight="600" fill="#5b6170">Raspberry Pi (Python)</text>
+<rect x="676" y="76" width="268" height="350" rx="10" fill="none" stroke="#e6e7ea" stroke-width="2"/>
+<text x="690" y="98" font-size="13" font-weight="600" fill="#5b6170">Robot base (ESP32-S3, project #6)</text>
+<g font-size="13" fill="#1d1f24">
+<rect x="34" y="116" width="160" height="58" rx="6" fill="#f4f5f7" stroke="#5b6170"/><text x="114" y="140" text-anchor="middle" font-weight="600">Camera Module 3</text><text x="114" y="159" text-anchor="middle" fill="#5b6170">640×480, capture time</text>
+<rect x="229" y="116" width="180" height="58" rx="6" fill="#f4f5f7" stroke="#5b6170"/><text x="319" y="140" text-anchor="middle" font-weight="600">YOLO (ONNX Runtime)</text><text x="319" y="159" text-anchor="middle" fill="#5b6170">COCO class "stop sign"</text>
+<rect x="234" y="206" width="170" height="80" rx="6" fill="#eaf1fb" stroke="#1f6fd1" stroke-width="2"/><text x="319" y="230" text-anchor="middle" font-weight="600">Sign tracker</text><text x="319" y="249" text-anchor="middle" fill="#5b6170">pos = s(capture) + depth</text><text x="319" y="267" text-anchor="middle" fill="#5b6170">3 of 5 frames, Kalman</text>
+<rect x="234" y="316" width="170" height="56" rx="6" fill="#eaf1fb" stroke="#1f6fd1"/><text x="319" y="339" text-anchor="middle" font-weight="600">Odometry history</text><text x="319" y="358" text-anchor="middle" fill="#5b6170">distance driven s(t)</text>
+<rect x="444" y="206" width="190" height="80" rx="6" fill="#fdf3e6" stroke="#b86b00"/><text x="539" y="230" text-anchor="middle" font-weight="600">Stop controller, 20 Hz</text><text x="539" y="249" text-anchor="middle" fill="#5b6170">cruise · brake · stop 3 s</text><text x="539" y="267" text-anchor="middle" fill="#5b6170">halt if frames stop</text>
+<rect x="700" y="216" width="226" height="60" rx="6" fill="#f4f5f7" stroke="#5b6170"/><text x="813" y="240" text-anchor="middle" font-weight="600">Speed control, motors</text><text x="813" y="259" text-anchor="middle" fill="#5b6170">V v w, expires after 0.5 s</text>
+<rect x="700" y="316" width="226" height="56" rx="6" fill="#f4f5f7" stroke="#5b6170"/><text x="813" y="339" text-anchor="middle" font-weight="600">EKF odometry</text><text x="813" y="358" text-anchor="middle" fill="#5b6170">O lines at 50 Hz</text>
+</g>
+<g stroke="#5b6170" stroke-width="1.6" fill="none" marker-end="url(#a)">
+<path d="M194,145 L229,145"/><path d="M319,174 L319,206"/><path d="M319,316 L319,286"/><path d="M404,246 L444,246"/>
+<path d="M700,344 L404,344"/><path d="M634,246 L700,246"/>
+</g>
+<text x="560" y="336" font-size="12" fill="#5b6170">pose over USB</text>
+<text x="648" y="236" font-size="12" fill="#5b6170">speed</text>
+<text x="34" y="214" font-size="12" fill="#5b6170">Each frame is matched</text>
+<text x="34" y="231" font-size="12" fill="#5b6170">to where the robot was</text>
+<text x="34" y="248" font-size="12" fill="#5b6170">when it was taken; once</text>
+<text x="34" y="265" font-size="12" fill="#5b6170">the sign leaves the image,</text>
+<text x="34" y="282" font-size="12" fill="#5b6170">odometry counts down.</text>
+</svg>
