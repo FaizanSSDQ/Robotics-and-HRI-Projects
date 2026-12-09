@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a4f5a"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="430" fill="#ffffff"/>
+  <text x="30" y="40" font-size="24" font-weight="600" fill="#1d1f24">Privacy modes and who can move between them</text>
+
+  <g font-size="15">
+    <rect x="40" y="150" width="220" height="110" rx="12" fill="#3a3d45"/>
+    <text x="150" y="190" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">SHUTTER</text>
+    <text x="150" y="215" text-anchor="middle" fill="#e8e8e8">camera stopped, lens covered</text>
+    <text x="150" y="237" text-anchor="middle" fill="#e8e8e8">light off, head bowed</text>
+
+    <rect x="340" y="150" width="220" height="110" rx="12" fill="#1f4fa8"/>
+    <text x="450" y="190" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">PRESENCE</text>
+    <text x="450" y="215" text-anchor="middle" fill="#e8e8e8">sends: face count, bearing</text>
+    <text x="450" y="237" text-anchor="middle" fill="#e8e8e8">light blue</text>
+
+    <rect x="640" y="150" width="220" height="110" rx="12" fill="#b86b00"/>
+    <text x="750" y="190" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">BLURRED</text>
+    <text x="750" y="215" text-anchor="middle" fill="#fff">sends: video, all faces redacted</text>
+    <text x="750" y="237" text-anchor="middle" fill="#fff">light amber</text>
+
+    <rect x="940" y="150" width="220" height="110" rx="12" fill="#a8231f"/>
+    <text x="1050" y="190" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">CONSENTED</text>
+    <text x="1050" y="215" text-anchor="middle" fill="#fff">consenting faces shown,</text>
+    <text x="1050" y="237" text-anchor="middle" fill="#fff">everyone else redacted; light red</text>
+  </g>
+
+  <!-- more private (local short press), bottom arrows -->
+  <g stroke="#1d1f24" stroke-width="2.2" fill="none" marker-end="url(#a)">
+    <path d="M940,240 L862,240"/>
+    <path d="M640,240 L562,240"/>
+    <path d="M340,240 L262,240"/>
+  </g>
+  <text x="600" y="300" text-anchor="middle" font-size="15" fill="#1d1f24">short press at the robot: one step more private (always allowed)</text>
+  <text x="600" y="322" text-anchor="middle" font-size="15" fill="#1d1f24">hold 2 s: straight to SHUTTER, and the remote side cannot reopen it</text>
+
+  <!-- remote / opening, top arrows -->
+  <g stroke="#4a4f5a" stroke-width="2" fill="none" marker-end="url(#a)" stroke-dasharray="7 5">
+    <path d="M262,170 L338,170"/>
+    <path d="M562,170 L638,170"/>
+  </g>
+  <text x="300" y="140" text-anchor="middle" font-size="14" fill="#4a4f5a">short press, or remote</text>
+  <text x="300" y="122" text-anchor="middle" font-size="14" fill="#4a4f5a">(remote only if not locked)</text>
+  <text x="600" y="140" text-anchor="middle" font-size="14" fill="#4a4f5a">remote viewer</text>
+
+  <path d="M862,170 L938,170" stroke="#a8231f" stroke-width="2.6" fill="none" marker-end="url(#a)"/>
+  <text x="900" y="104" text-anchor="middle" font-size="14" fill="#a8231f">remote asks, light blinks red,</text>
+  <text x="900" y="122" text-anchor="middle" font-size="14" fill="#a8231f">head nods; the person</text>
+  <text x="900" y="140" text-anchor="middle" font-size="14" fill="#a8231f">holds the button 2 s</text>
+
+  <text x="40" y="372" font-size="15" fill="#1d1f24">Consent ends by itself after 120 s, when the consenting people leave the view for 5 s, or on a detector fault.</text>
+  <text x="40" y="396" font-size="15" fill="#1d1f24">In BLURRED and CONSENTED, a late or failed detector, or too many faces, redact the whole frame (fail closed).</text>
+</svg>

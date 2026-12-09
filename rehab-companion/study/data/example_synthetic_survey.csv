@@ -1,0 +1,14 @@
+# SYNTHETIC EXAMPLE DATA - generated to test tools/analyze_session.py; not collected from any person.
+participant,condition,sus,imi_interest,godspeed_likeability,perceived_effort
+X01,social,74.6,5.64,5.12,3.2
+X01,neutral,69.9,4.17,2.09,3.2
+X02,neutral,72.4,4.71,3.52,5.5
+X02,social,82.6,4.98,4.58,4.2
+X03,social,89.5,5.39,5.23,4.6
+X03,neutral,68.7,4.42,2.74,3.7
+X04,neutral,78.1,5.76,3.23,4.5
+X04,social,86.7,6.40,3.72,5.1
+X05,social,94.2,6.24,4.51,3.9
+X05,neutral,80.7,4.45,3.20,4.3
+X06,neutral,72.1,5.00,2.87,4.3
+X06,social,69.4,5.37,4.14,3.4

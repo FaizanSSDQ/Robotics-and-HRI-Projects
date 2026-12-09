@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a4f5a"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="520" fill="#ffffff"/>
+  <text x="30" y="42" font-size="26" font-weight="600" fill="#1d1f24">Privacy-aware camera robot: one path from sensor to network</text>
+
+  <!-- robot boundary -->
+  <rect x="30" y="70" width="840" height="420" rx="14" fill="#f6f7f9" stroke="#c9ccd3" stroke-width="2"/>
+  <text x="50" y="100" font-size="18" font-weight="600" fill="#4a4f5a">On the robot (ESP32-S3, nothing leaves except the right edge)</text>
+
+  <!-- pipeline -->
+  <g font-size="16" fill="#1d1f24">
+    <rect x="50" y="130" width="130" height="70" rx="8" fill="#ffffff" stroke="#5b6170" stroke-width="2"/>
+    <text x="115" y="160" text-anchor="middle" font-weight="600">Camera</text>
+    <text x="115" y="182" text-anchor="middle" font-size="14" fill="#4a4f5a">OV2640, RGB565</text>
+
+    <rect x="210" y="130" width="140" height="70" rx="8" fill="#ffffff" stroke="#5b6170" stroke-width="2"/>
+    <text x="280" y="160" text-anchor="middle" font-weight="600">Face detector</text>
+    <text x="280" y="182" text-anchor="middle" font-size="14" fill="#4a4f5a">esp-dl, on chip</text>
+
+    <rect x="380" y="130" width="130" height="70" rx="8" fill="#ffffff" stroke="#5b6170" stroke-width="2"/>
+    <text x="445" y="160" text-anchor="middle" font-weight="600">Tracker</text>
+    <text x="445" y="182" text-anchor="middle" font-size="14" fill="#4a4f5a">keeps lost faces</text>
+
+    <rect x="540" y="130" width="140" height="70" rx="8" fill="#fff4e0" stroke="#b86b00" stroke-width="2.5"/>
+    <text x="610" y="160" text-anchor="middle" font-weight="600">Redaction</text>
+    <text x="610" y="182" text-anchor="middle" font-size="14" fill="#4a4f5a">per face / full frame</text>
+
+    <rect x="710" y="130" width="140" height="70" rx="8" fill="#ffffff" stroke="#5b6170" stroke-width="2"/>
+    <text x="780" y="160" text-anchor="middle" font-weight="600">JPEG + stream</text>
+    <text x="780" y="182" text-anchor="middle" font-size="14" fill="#4a4f5a">port 81</text>
+  </g>
+  <g stroke="#4a4f5a" stroke-width="2" marker-end="url(#a)">
+    <line x1="180" y1="165" x2="208" y2="165"/>
+    <line x1="350" y1="165" x2="378" y2="165"/>
+    <line x1="510" y1="165" x2="538" y2="165"/>
+    <line x1="680" y1="165" x2="708" y2="165"/>
+  </g>
+
+  <!-- policy -->
+  <rect x="380" y="260" width="300" height="110" rx="10" fill="#eef1fb" stroke="#1f4fa8" stroke-width="2.5"/>
+  <text x="530" y="292" text-anchor="middle" font-size="18" font-weight="600" fill="#1d1f24">Privacy policy</text>
+  <text x="530" y="318" text-anchor="middle" font-size="14" fill="#4a4f5a">shutter / presence / blurred / consented</text>
+  <text x="530" y="340" text-anchor="middle" font-size="14" fill="#4a4f5a">consent tied to faces, time limits, fail closed</text>
+  <text x="530" y="360" text-anchor="middle" font-size="14" fill="#4a4f5a">audit log</text>
+  <g stroke="#1f4fa8" stroke-width="2" marker-end="url(#a)" fill="none">
+    <path d="M610,258 L610,204"/>
+    <path d="M445,204 L445,258"/>
+  </g>
+
+  <!-- local person -->
+  <rect x="50" y="260" width="280" height="200" rx="10" fill="#ffffff" stroke="#5b6170" stroke-width="2"/>
+  <text x="190" y="290" text-anchor="middle" font-size="18" font-weight="600" fill="#1d1f24">The person in the room</text>
+  <circle cx="80" cy="322" r="11" fill="#1f4fa8"/><text x="100" y="327" font-size="15" fill="#1d1f24">button: open / close / consent</text>
+  <circle cx="80" cy="358" r="11" fill="#b86b00"/><text x="100" y="363" font-size="15" fill="#1d1f24">RGB light: what is being sent</text>
+  <rect x="69" y="384" width="22" height="16" rx="3" fill="#3a3d45"/><text x="100" y="398" font-size="15" fill="#1d1f24">shutter covers the lens</text>
+  <path d="M70,432 q10,-16 20,0" stroke="#3a3d45" stroke-width="3" fill="none"/><text x="100" y="436" font-size="15" fill="#1d1f24">head bows when closed</text>
+  <g stroke="#4a4f5a" stroke-width="2" marker-end="url(#a)" fill="none">
+    <path d="M330,315 L378,315"/>
+    <path d="M378,350 L332,350"/>
+  </g>
+
+  <!-- pan tilt -->
+  <rect x="710" y="260" width="140" height="110" rx="10" fill="#ffffff" stroke="#5b6170" stroke-width="2"/>
+  <text x="780" y="292" text-anchor="middle" font-size="16" font-weight="600" fill="#1d1f24">Pan / tilt head</text>
+  <text x="780" y="316" text-anchor="middle" font-size="14" fill="#4a4f5a">looks at people</text>
+  <text x="780" y="336" text-anchor="middle" font-size="14" fill="#4a4f5a">rests when closed</text>
+  <path d="M682,315 L708,315" stroke="#4a4f5a" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- remote -->
+  <rect x="910" y="110" width="260" height="290" rx="14" fill="#ffffff" stroke="#c9ccd3" stroke-width="2"/>
+  <text x="1040" y="142" text-anchor="middle" font-size="18" font-weight="600" fill="#1d1f24">Remote viewer</text>
+  <text x="1040" y="166" text-anchor="middle" font-size="14" fill="#4a4f5a">browser page, port 80</text>
+  <rect x="935" y="182" width="210" height="110" rx="6" fill="#2b2e35"/>
+  <rect x="975" y="210" width="40" height="50" fill="#8c8f96"/><rect x="1065" y="212" width="40" height="50" fill="#8c8f96"/>
+  <text x="1040" y="316" text-anchor="middle" font-size="14" fill="#1d1f24">can choose presence or blurred</text>
+  <text x="1040" y="338" text-anchor="middle" font-size="14" fill="#1d1f24">can only ASK to see faces</text>
+  <text x="1040" y="360" text-anchor="middle" font-size="14" fill="#1d1f24">cannot reopen a closed camera</text>
+  <text x="1040" y="382" text-anchor="middle" font-size="14" fill="#1d1f24">reads the audit log</text>
+  <path d="M852,165 L908,165" stroke="#b86b00" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M1040,402 L1040,420 L530,420 L530,374" stroke="#4a4f5a" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a)" fill="none"/><text x="700" y="440" font-size="13" fill="#4a4f5a">requests from the viewer (may be refused)</text>
+</svg>

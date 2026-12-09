@@ -1,0 +1,59 @@
+# Robotics and Human-Robot Interaction Projects
+
+**Robots built end to end, from firmware and control to the people who use them: embedded
+robotics on ESP32, nRF52840 and Raspberry Pi, and human-robot interaction systems with the
+studies to evaluate them.**
+
+![Robotics](https://img.shields.io/badge/field-robotics%20%C2%B7%20HRI-7c3aed)
+![Embedded](https://img.shields.io/badge/embedded-ESP32%20%C2%B7%20nRF52840-00A9CE)
+![Methods](https://img.shields.io/badge/methods-firmware%20%2B%20simulation%20%2B%20user%20studies-2f855a)
+
+> 🔒 **Code hidden by the author.** Source files are published as stubs showing about 10 % of their
+> lines; documentation, figures and study materials are complete. Request full access at
+> **[faizansaleemsdq@yahoo.com](mailto:faizansaleemsdq@yahoo.com)**.
+
+Every project has a portable core with host tests, so the algorithms are verified before they
+reach hardware. Each README states which parts were verified in simulation and which on a
+real robot.
+
+## Human-robot interaction
+
+| Project | Question | System | Status |
+|---|---|---|---|
+| [**Privacy-Aware Camera Robot**](privacy-aware-camera-robot) | Can people next to a camera robot tell what it is sending, and does a physical shutter and head posture help more than a light alone? | ESP32-S3 pan/tilt robot, on-device face detection and redaction, consent given at the robot, fail-closed policy, audit log | core verified in simulation (95 checks); firmware not yet run on hardware; study designed |
+| [**Wearable-Guided Rehabilitation Companion**](rehab-companion) | Does a socially expressive companion robot change motivation and movement quality during arm exercises? | nRF52840 + BMI270 arm band over BLE, ESP32 robot with OLED face, servos and buzzer | verified in simulation (59 checks); study designed |
+
+## Approach
+
+- **Verify the core first:** control, perception and policy code is portable C, tested on the
+  host with simulated sensors, then compiled unchanged into the firmware.
+- **Honest status:** every project says what ran in simulation, what ran on hardware, and what
+  has not been tested yet.
+- **People first:** human studies are designed before data collection, use pseudonymous data
+  and record no video. No results are reported until a study has been run.
+
+---
+## 👤 About the Author
+
+**Faizan Saleem Siddiqui**, Embedded Firmware Engineer | Visiting Faculty | Research Scholar
+
+Electronics engineer with 2+ years of experience in embedded systems and firmware development.
+I build firmware for **BLE wearables** and **Bluetooth TWS audio devices** on Nordic nRF52 (Zephyr /
+nRF Connect SDK), including **secure OTA updates (MCUboot, signed images)**, **low-power battery
+management** and **charging-case firmware**. My background also covers STM32 and ESP32 with
+FreeRTOS, real-time data acquisition, digital signal processing, industrial IoT, and Python tooling
+for data, automation and machine learning.
+
+- 🎓 MS Electronics, Quaid-i-Azam University, Islamabad (BS Electronics: 1st position, merit scholar)
+- 🧑‍🏫 Visiting Faculty Member, Quaid-i-Azam University: teaching Real-Time Systems (STM32, FreeRTOS),
+  Microcontroller Interfacing (ESP32) and AI/ML on Embedded Devices (TinyML)
+- 🔬 Former Research Assistant, Autonomous Vehicle Engineering (COMSIP Lab, QAU)
+- 🌍 Open to embedded / firmware engineering opportunities worldwide
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Faizan%20Saleem%20Siddiqui-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/faizan-saleem-siddiqui-4411bb247/)
+[![GitHub](https://img.shields.io/badge/GitHub-FaizanSSDQ-181717?logo=github&logoColor=white)](https://github.com/FaizanSSDQ)
+[![Email](https://img.shields.io/badge/Email-faizansaleemsdq%40yahoo.com-6001D2?logo=yahoo&logoColor=white)](mailto:faizansaleemsdq@yahoo.com)
+
+<p align="center">
+  <a href="https://faizanssdq.github.io"><img src="https://img.shields.io/badge/Visit%20My%20Website-faizanssdq.github.io-E2BD55?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=232326" alt="Visit My Website" height="42"></a>
+</p>

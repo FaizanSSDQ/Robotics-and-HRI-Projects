@@ -1,0 +1,7 @@
+build/
+__pycache__/
+*.pyc
+.vscode/
+logs/
+study/data/survey.csv
+study/data/tally.csv

@@ -1,0 +1,6 @@
+## Managed components, fetched by idf.py on the first build.
+dependencies:
+  idf: ">=5.3"
+  espressif/esp32-camera: "^2.0.15"
+  # on-device face detector from esp-dl (Espressif deep-learning library)
+  espressif/human_face_detect: "*"
