@@ -24,6 +24,12 @@ real robot.
 | [**Remote Lab Presence Robot**](remote-lab-presence-robot) | In a hands-on lab, does a remote student take part more through a small robot than through a video call? | ESP32-S3 2WD robot, pan/tilt head, hand servo, safe teleoperation, adaptive video, participation log | core verified in simulation (74 checks); firmware not yet run on hardware; study designed |
 | [**Wearable-Guided Rehabilitation Companion**](rehab-companion) | Does a socially expressive companion robot change motivation and movement quality during arm exercises? | nRF52840 + BMI270 arm band over BLE, ESP32 robot with OLED face, servos and buzzer | verified in simulation (59 checks); study designed |
 
+## Robotics
+
+| Project | Question | System | Status |
+|---|---|---|---|
+| [**Self-Balancing Robot**](self-balancing-robot) | How do a Kalman filter and a complementary filter, and cascaded PID and LQR, compare on the same balancing robot? | ESP32-S3, BMI270, encoders on the pulse counter, DRV8833; physics simulation of the robot; LQR design script; live BLE tuning | core verified in simulation (49 checks); firmware not yet run on hardware |
+
 ## Approach
 
 - **Verify the core first:** control, perception and policy code is portable C, tested on the

@@ -1,0 +1,17 @@
+menu "Self-balancing robot"
+
+    config SBR_NAME
+        string "BLE device name"
+        default "sb-robot"
+
+    menu "Pins"
+#
+# ------------------------------------------------------------------
+#  © 2026 Faizan Saleem Siddiqui. All rights reserved.
+#  Request Full Access to Author: Faizan Saleem Siddiqui
+#  Email: faizansaleemsdq@yahoo.com
+#  (83 of 92 lines of this file are hidden by the author)
+# ------------------------------------------------------------------
+#
+
+endmenu

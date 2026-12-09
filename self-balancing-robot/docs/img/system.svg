@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a4f5a"/></marker></defs>
+<rect width="1200" height="600" fill="#fff"/>
+<text x="24" y="38" font-size="22" font-weight="600" fill="#1d1f24">Self-balancing robot: what runs where</text>
+
+<!-- sensors / actuators column -->
+<g font-size="14" fill="#1d1f24">
+<rect x="24" y="90" width="190" height="64" rx="8" fill="#f3f4f6" stroke="#9ca3af"/>
+<text x="119" y="117" text-anchor="middle" font-weight="600">BMI270 IMU</text>
+<text x="119" y="138" text-anchor="middle" font-size="12" fill="#5b6170">I2C 1 MHz, 400 Hz ODR</text>
+<rect x="24" y="190" width="190" height="64" rx="8" fill="#f3f4f6" stroke="#9ca3af"/>
+<text x="119" y="217" text-anchor="middle" font-weight="600">Wheel encoders</text>
+<text x="119" y="238" text-anchor="middle" font-size="12" fill="#5b6170">2 x quadrature, PCNT</text>
+<rect x="24" y="290" width="190" height="64" rx="8" fill="#f3f4f6" stroke="#9ca3af"/>
+<text x="119" y="317" text-anchor="middle" font-weight="600">DRV8833 + motors</text>
+<text x="119" y="338" text-anchor="middle" font-size="12" fill="#5b6170">20 kHz PWM, slow decay</text>
+<rect x="24" y="430" width="190" height="64" rx="8" fill="#f3f4f6" stroke="#9ca3af"/>
+<text x="119" y="457" text-anchor="middle" font-weight="600">2S battery</text>
+<text x="119" y="478" text-anchor="middle" font-size="12" fill="#5b6170">divider into ADC1</text>
+</g>
+
+<!-- core 1 -->
+<rect x="270" y="70" width="560" height="310" rx="12" fill="#eef4fc" stroke="#1f6fd1"/>
+<text x="290" y="98" font-size="15" font-weight="600" fill="#1f6fd1">Core 1: control task, every 5 ms (esp_timer)</text>
+<g font-size="13" fill="#1d1f24">
+<rect x="290" y="115" width="160" height="56" rx="6" fill="#fff" stroke="#9ca3af"/>
+<text x="370" y="139" text-anchor="middle" font-weight="600">Kalman tilt</text>
+<text x="370" y="158" text-anchor="middle" font-size="12" fill="#5b6170">angle + gyro bias</text>
+<rect x="290" y="210" width="160" height="56" rx="6" fill="#fff" stroke="#9ca3af"/>
+<text x="370" y="234" text-anchor="middle" font-weight="600">Wheel odometry</text>
+<text x="370" y="253" text-anchor="middle" font-size="12" fill="#5b6170">x, v from wheel + pitch</text>
+<rect x="500" y="150" width="300" height="100" rx="6" fill="#fff" stroke="#1f6fd1"/>
+<text x="650" y="176" text-anchor="middle" font-weight="600">sb_ctrl</text>
+<text x="650" y="198" text-anchor="middle" font-size="12" fill="#5b6170">cascaded PID  or  LQR  u = -K (s - s_ref)</text>
+<text x="650" y="217" text-anchor="middle" font-size="12" fill="#5b6170">+ speed feed-forward, yaw loop, battery scaling</text>
+<text x="650" y="236" text-anchor="middle" font-size="12" fill="#5b6170">fall cut-off at 40 deg, hands-off re-arm</text>
+<rect x="500" y="290" width="300" height="56" rx="6" fill="#fff" stroke="#9ca3af"/>
+<text x="650" y="314" text-anchor="middle" font-weight="600">Mixer, dead band, clamp</text>
+<text x="650" y="333" text-anchor="middle" font-size="12" fill="#5b6170">left / right motor command</text>
+</g>
+
+<!-- core 0 -->
+<rect x="270" y="410" width="560" height="160" rx="12" fill="#fdf5ea" stroke="#b86b00"/>
+<text x="290" y="438" font-size="15" font-weight="600" fill="#8a5000">Core 0: BLE and housekeeping</text>
+<g font-size="13" fill="#1d1f24">
+<rect x="290" y="455" width="250" height="96" rx="6" fill="#fff" stroke="#9ca3af"/>
+<text x="415" y="480" text-anchor="middle" font-weight="600">Housekeeping, 50 Hz</text>
+<text x="415" y="500" text-anchor="middle" font-size="12" fill="#5b6170">battery ADC (low-passed)</text>
+<text x="415" y="518" text-anchor="middle" font-size="12" fill="#5b6170">telemetry snapshot -> notify</text>
+<text x="415" y="536" text-anchor="middle" font-size="12" fill="#5b6170">save gains to flash only when down</text>
+<rect x="560" y="455" width="250" height="96" rx="6" fill="#fff" stroke="#9ca3af"/>
+<text x="685" y="480" text-anchor="middle" font-weight="600">NimBLE GATT</text>
+<text x="685" y="500" text-anchor="middle" font-size="12" fill="#5b6170">gains: read / write (range-checked)</text>
+<text x="685" y="518" text-anchor="middle" font-size="12" fill="#5b6170">drive: expires after 500 ms</text>
+<text x="685" y="536" text-anchor="middle" font-size="12" fill="#5b6170">telemetry: notify</text>
+</g>
+
+<!-- laptop -->
+<g font-size="14" fill="#1d1f24">
+<rect x="900" y="455" width="270" height="96" rx="8" fill="#f3f4f6" stroke="#9ca3af"/>
+<text x="1035" y="485" text-anchor="middle" font-weight="600">Laptop: tools/tune_ble.py</text>
+<text x="1035" y="508" text-anchor="middle" font-size="12" fill="#5b6170">watch / gains kp=... / drive</text>
+<text x="1035" y="527" text-anchor="middle" font-size="12" fill="#5b6170">CSV log of every run</text>
+<rect x="900" y="150" width="270" height="100" rx="8" fill="#fff" stroke="#9ca3af" stroke-dasharray="5 4"/>
+<text x="1035" y="180" text-anchor="middle" font-weight="600">Shared state (spinlock)</text>
+<text x="1035" y="202" text-anchor="middle" font-size="12" fill="#5b6170">gains, drive command, telemetry</text>
+<text x="1035" y="221" text-anchor="middle" font-size="12" fill="#5b6170">copied, never waited on</text>
+</g>
+
+<!-- arrows -->
+<g stroke="#4a4f5a" stroke-width="1.6" fill="none" marker-end="url(#a)">
+<path d="M214,122 L288,138"/>
+<path d="M214,222 L288,236"/>
+<path d="M370,171 L370,208"/>
+<path d="M450,143 L498,180"/>
+<path d="M450,238 L498,222"/>
+<path d="M650,250 L650,288"/>
+<path d="M500,318 L216,322"/>
+<path d="M214,462 L288,490"/>
+<path d="M810,503 L898,503"/>
+<path d="M898,490 L812,490"/>
+<path d="M802,200 L898,200"/>
+<path d="M898,215 L802,215"/>
+<path d="M830,425 L1035,425 L1035,252"/>
+</g>
+<text x="24" y="585" font-size="12" fill="#5b6170">Signs: body x forward, z up, pitch positive leaning forward. Pins, axes and directions are set in menuconfig.</text>
+</svg>
