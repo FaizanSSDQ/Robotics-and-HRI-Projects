@@ -1,0 +1,16 @@
+menu "Differential-drive robot"
+
+    menu "Pins"
+        config DDR_PIN_SDA
+            int "IMU SDA"
+            default 8
+#
+# ------------------------------------------------------------------
+#  © 2026 Faizan Saleem Siddiqui. All rights reserved.
+#  Request Full Access to Author: Faizan Saleem Siddiqui
+#  Email: faizansaleemsdq@yahoo.com
+#  (74 of 82 lines of this file are hidden by the author)
+# ------------------------------------------------------------------
+#
+
+endmenu

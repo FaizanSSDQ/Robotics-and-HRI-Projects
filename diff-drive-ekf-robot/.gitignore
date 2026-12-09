@@ -1,0 +1,5 @@
+build/
+firmware/build/
+firmware/sdkconfig
+firmware/sdkconfig.old
+firmware/components/bmi270/BMI270_SensorAPI/
