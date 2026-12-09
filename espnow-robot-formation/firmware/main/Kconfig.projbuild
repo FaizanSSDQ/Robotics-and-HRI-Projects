@@ -1,0 +1,11 @@
+# pins, wheels and IMU mounting: the differential-drive robot's menu
+rsource "../../../diff-drive-ekf-robot/firmware/main/Kconfig.projbuild"
+
+#
+# ------------------------------------------------------------------
+#  © 2026 Faizan Saleem Siddiqui. All rights reserved.
+#  Request Full Access to Author: Faizan Saleem Siddiqui
+#  Email: faizansaleemsdq@yahoo.com
+#  (22 of 25 lines of this file are hidden by the author)
+# ------------------------------------------------------------------
+#
