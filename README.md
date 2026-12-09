@@ -21,6 +21,7 @@ real robot.
 | Project | Question | System | Status |
 |---|---|---|---|
 | [**Privacy-Aware Camera Robot**](privacy-aware-camera-robot) | Can people next to a camera robot tell what it is sending, and does a physical shutter and head posture help more than a light alone? | ESP32-S3 pan/tilt robot, on-device face detection and redaction, consent given at the robot, fail-closed policy, audit log | core verified in simulation (95 checks); firmware not yet run on hardware; study designed |
+| [**Remote Lab Presence Robot**](remote-lab-presence-robot) | In a hands-on lab, does a remote student take part more through a small robot than through a video call? | ESP32-S3 2WD robot, pan/tilt head, hand servo, safe teleoperation, adaptive video, participation log | core verified in simulation (74 checks); firmware not yet run on hardware; study designed |
 | [**Wearable-Guided Rehabilitation Companion**](rehab-companion) | Does a socially expressive companion robot change motivation and movement quality during arm exercises? | nRF52840 + BMI270 arm band over BLE, ESP32 robot with OLED face, servos and buzzer | verified in simulation (59 checks); study designed |
 
 ## Approach

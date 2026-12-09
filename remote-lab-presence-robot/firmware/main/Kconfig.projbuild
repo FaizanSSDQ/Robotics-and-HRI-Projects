@@ -1,0 +1,14 @@
+menu "Remote lab presence robot"
+
+    choice TPR_WIFI_MODE
+        prompt "Wi-Fi mode"
+        default TPR_WIFI_STA
+#
+# ------------------------------------------------------------------
+#  © 2026 Faizan Saleem Siddiqui. All rights reserved.
+#  Request Full Access to Author: Faizan Saleem Siddiqui
+#  Email: faizansaleemsdq@yahoo.com
+#  (57 of 63 lines of this file are hidden by the author)
+# ------------------------------------------------------------------
+#
+endmenu
