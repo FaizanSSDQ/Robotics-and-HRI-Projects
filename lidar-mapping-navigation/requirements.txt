@@ -1,0 +1,4 @@
+# On the Raspberry Pi (Raspberry Pi OS Bookworm, 64-bit):
+#   python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
+numpy
+pyserial
