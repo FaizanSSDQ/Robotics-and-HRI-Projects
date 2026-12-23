@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>flow_ekf</name>
+  <version>0.1.0</version>
+  <description>EKF for GPS-denied indoor hover: IMU + optical flow + downward rangefinder, with terrain-step handling.</description>
+  <maintainer email="faizansaleemsdq@yahoo.com">Faizan Saleem Siddiqui</maintainer>
+  <license>MIT</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>flow_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>diagnostic_msgs</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

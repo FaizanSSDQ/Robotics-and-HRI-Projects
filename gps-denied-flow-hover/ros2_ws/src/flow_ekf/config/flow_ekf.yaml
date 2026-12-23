@@ -1,0 +1,18 @@
+# Defaults match flow_ekf/ekf.py Config. Noise values are for a PMW3901-class flow sensor and a
+# VL53L1X-class range sensor on a small quad; retune on real data (docs/HARDWARE.md).
+flow_ekf:
+  ros__parameters:
+    sigma_acc: 0.35        # m/s^2 per sample, incl. vibration
+    q_acc: 0.1             # m/s^2/sqrt(Hz), slow acceleration error (attitude error, bias drift)
+    sigma_range: 0.05      # m
+    flow_n_min: 0.15       # rad/s at quality 255
+    flow_n_max: 0.5        # rad/s at quality flow_q_min
+    flow_q_min: 1
+    gate_range: 3.0        # sigma
+    gate_flow: 3.0         # sigma
+    step_s: 0.25           # s of one-sided range rejections -> terrain step
+    range_max: 3.5         # m
+    terrain: true
+    odom_frame: odom
+    base_frame: base_link
+    publish_tf: true
