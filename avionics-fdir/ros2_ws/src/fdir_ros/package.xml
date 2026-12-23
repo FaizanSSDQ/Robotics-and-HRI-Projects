@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>fdir_ros</name>
+  <version>0.1.0</version>
+  <description>Fault detection, isolation and recovery for triplex IMUs and barometers: the C core through ctypes, voted outputs, diagnostics and a fault-injecting sensor simulator.</description>
+  <maintainer email="faizansaleemsdq@yahoo.com">Faizan Saleem Siddiqui</maintainer>
+  <license>MIT</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>diagnostic_msgs</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

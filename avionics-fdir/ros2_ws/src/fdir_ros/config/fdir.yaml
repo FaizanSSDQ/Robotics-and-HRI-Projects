@@ -1,0 +1,16 @@
+# The FDIR thresholds themselves are compiled into the C core (core/fdir_unit.c,
+# fdir_default_cfg), next to the requirements they implement; these are the ROS wiring only.
+fdir:
+  ros__parameters:
+    lib_path: ""            # empty: $FDIR_LIB, then <repo>/build/libfdir.so
+    rate_hz: 200.0          # FDIR step rate; match the IMU rate
+    diag_hz: 1.0
+    imu_topics: ["/imu0/data", "/imu1/data", "/imu2/data"]
+    baro_topics: ["/baro0/pressure", "/baro1/pressure", "/baro2/pressure"]
+    frame_id: base_link
+sensor_sim:
+  ros__parameters:
+    seed: 0
+    rate_hz: 200.0
+    baro_every: 4           # 50 Hz barometers
+    faults: [""]            # e.g. ["gyro 1 bias 0.5 20.0"]
