@@ -1,0 +1,5 @@
+case,radius,plan_margin,final,reason,armed_ever
+inside,40.0,3.8558118657301357,DONE,mission complete,True
+plan too close,22.0,-0.9445283698370801,REJECTED,plan -0.9 m from fence at [22.4  4.8 -6.5],False
+plan crosses,18.0,-4.94452836983708,REJECTED,plan -4.9 m from fence at [22.4  4.8 -6.5],False
+breach in flight,22.0,0.7867965644035735,DONE,geofence,True

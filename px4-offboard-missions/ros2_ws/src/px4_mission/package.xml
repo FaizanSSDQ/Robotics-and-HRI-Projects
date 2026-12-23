@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>px4_mission</name>
+  <version>0.1.0</version>
+  <description>Offboard waypoint missions for PX4 over uXRCE-DDS: minimum-snap trajectories, geofence pre-check, offboard state machine.</description>
+  <maintainer email="faizansaleemsdq@yahoo.com">Faizan Saleem Siddiqui</maintainer>
+  <license>MIT</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>px4_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

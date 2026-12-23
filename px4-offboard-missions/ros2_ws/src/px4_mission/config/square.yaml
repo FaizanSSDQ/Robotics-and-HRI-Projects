@@ -1,0 +1,23 @@
+# A 15 m square at 5-8 m, back to home. Waypoints are north, east, altitude (m) from home.
+px4_mission:
+  ros__parameters:
+    waypoints: [0.0, 0.0, 5.0,
+                15.0, 0.0, 5.0,
+                15.0, 15.0, 8.0,
+                0.0, 15.0, 6.0,
+                0.0, 0.0, 5.0]
+    mode: minsnap_ff          # step | minsnap_pos | minsnap_ff
+    max_segment: 0.0          # 5.0 keeps the curve within ~0.5 m of the lines (slower)
+    takeoff_alt: 5.0
+    rate_hz: 50.0
+    hold_s: 2.0
+    v_max: 5.0
+    a_max: 2.5
+    v_up: 2.0
+    v_down: 1.0
+    fence_radius: 40.0
+    fence_alt_min: 1.0
+    fence_alt_max: 30.0
+    fence_margin: 2.0
+    topic_prefix: /fmu/
+    status_topic: out/vehicle_status     # PX4 v1.16 and later: out/vehicle_status_v1
