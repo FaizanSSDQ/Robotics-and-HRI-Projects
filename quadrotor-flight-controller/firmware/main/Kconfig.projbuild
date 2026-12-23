@@ -1,0 +1,14 @@
+menu "Quadrotor"
+
+    config FC_WIFI_SSID
+        string "Access point name"
+        default "fc-quad"
+#
+# ------------------------------------------------------------------
+#  © 2026 Faizan Saleem Siddiqui. All rights reserved.
+#  Request Full Access to Author: Faizan Saleem Siddiqui
+#  Email: faizansaleemsdq@yahoo.com
+#  (51 of 57 lines of this file are hidden by the author)
+# ------------------------------------------------------------------
+#
+endmenu

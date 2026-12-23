@@ -1,0 +1,11 @@
+CONFIG_IDF_TARGET="esp32s3"
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+CONFIG_FREERTOS_HZ=1000
+#
+# ------------------------------------------------------------------
+#  © 2026 Faizan Saleem Siddiqui. All rights reserved.
+#  Request Full Access to Author: Faizan Saleem Siddiqui
+#  Email: faizansaleemsdq@yahoo.com
+#  (8 of 11 lines of this file are hidden by the author)
+# ------------------------------------------------------------------
+#

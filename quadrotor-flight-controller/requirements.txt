@@ -1,0 +1,2 @@
+# host tests (make pytest); ROS 2 machines: sudo apt install python3-pymavlink, or pip
+pymavlink
