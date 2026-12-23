@@ -42,7 +42,7 @@ design decision can be tested.
 | **Slip detection** | If the wheels and the gyro disagree about turning (after a 50 ms low-pass), a wheel is slipping. The wheel speed is ignored for 300 ms, and the filter coasts on its motion model. |
 | **Driving** | Wheel PI speed control with feed-forward and anti-windup. Acceleration limits keep the wheels from slipping. The waypoint follower turns on the spot, drives with heading correction and slows over the last 0.3 m. |
 | **Text protocol over USB** | `V v w`, `P x y ...`, `S`, `R`; strictly parsed. Odometry lines at 50 Hz with the EKF variances. `tools/drive.py` runs square tests and logs them. |
-| **ROS 2 (optional)** | `tools/ros2_bridge.py` publishes `nav_msgs/Odometry` with covariance and the `odom → base_link` transform, and accepts `/cmd_vel` and `/waypoints`. The robot needs no ROS code. |
+| **ROS 2 (optional)** | `tools/ros2_bridge.py` publishes `nav_msgs/Odometry` with covariance and the `odom → base_link` transform, and accepts `/cmd_vel` and `/waypoints`. The robot needs no ROS code. A full ROS 2 workspace (URDF, a bridge node with clock-synced stamps, Nav2) is in [ros2-diffdrive-stack](../ros2-diffdrive-stack). |
 
 ## Verified in simulation
 

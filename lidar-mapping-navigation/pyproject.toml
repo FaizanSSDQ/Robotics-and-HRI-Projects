@@ -1,0 +1,15 @@
+# So other projects can use the navigator:  pip install -e .
+# (used by ros2-diffdrive-stack's ddbot_mapnav node)
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mapnav"
+version = "0.1.0"
+description = "Occupancy grid mapping, scan matching and A* navigation for a differential-drive robot"
+requires-python = ">=3.10"
+dependencies = ["numpy"]
+
+[tool.setuptools]
+packages = ["mapnav"]
