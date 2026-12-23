@@ -1,0 +1,21 @@
+fw_sim:
+  ros__parameters:
+    rate_hz: 100.0
+    airspeed: 25.0
+    altitude: 100.0
+    heading_deg: 90.0       # degrees from north; 90 = east, along the first leg
+    gust_sigma: 0.0
+    seed: 0
+fw_autopilot:
+  ros__parameters:
+    lateral: l1             # l1 | heading
+    longitudinal: tecs      # tecs | pid
+    l1_period: 20.0         # s
+    l1_damping: 0.7071
+    speed: 25.0             # m/s
+    loiter_radius: 150.0    # m
+    loiter_dir: 1           # +1 clockwise seen from above
+fw_mission:
+  ros__parameters:
+    # east, north, altitude (m), ENU in map: a 1.5 km x 1 km box with a climb, then loiter at home
+    waypoints: [0.0, 0.0, 100.0, 1500.0, 0.0, 100.0, 1500.0, 1000.0, 150.0, 0.0, 1000.0, 150.0, 0.0, 0.0, 100.0]
